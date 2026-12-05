@@ -39,16 +39,16 @@ _DATA = read_pyproject()
 # We would want these to fail if they don't exist, so assume they do.
 VERSION: str = _DATA['project']['version']
 NAME: str = _DATA['project']['name']
-LOGO_URL: str = _DATA['tool']['comfy']['Icon']
 
-if not LOGO_URL.endswith('.svg'):
-  raise ValueError('Bad logo url.')
+# `Icon` is only used by the Comfy Registry listing page. It is optional here:
+# the plugin itself never loads a remote icon, so a blank value is accepted.
+LOGO_URL: str = (_DATA['tool']['comfy'].get('Icon') or '').strip()
 
 LOGO_SVG = None
 
 
 def _local_logo_svg():
-  """The logo bundled with this repository, used when the remote one is unavailable."""
+  """The logo bundled with this repository."""
   import os
   try:
     path = os.path.join(_THIS_DIR, '..', 'web', 'common', 'media', 'rgthree.svg')
@@ -59,32 +59,14 @@ def _local_logo_svg():
 
 
 async def get_logo_svg():
-  import aiohttp
+  """Returns the bundled logo markup.
+
+  Only the local file is used. Fetching a remote icon on every cold start made
+  startup depend on network reachability, which is unreliable in some regions
+  and provided no benefit since the markup is versioned with the code.
+  """
   global LOGO_SVG
   if LOGO_SVG is not None:
     return LOGO_SVG
-  # Fetch the logo so we have any updated markup.
-  try:
-    async with aiohttp.ClientSession(
-      trust_env=True, connector=aiohttp.TCPConnector(verify_ssl=True)
-    ) as session:
-      headers = {
-        "user-agent": f"rgthree-comfy/{VERSION}",
-        'Cache-Control': 'no-cache',
-        'Pragma': 'no-cache',
-        'Expires': '0'
-      }
-      async with session.get(LOGO_URL, headers=headers) as resp:
-        fetched = await resp.text()
-    # The response is not guaranteed to be our SVG: a proxy, a captive portal or a
-    # CDN error page answers with HTML (Cloudflare pages contain `{` in their CSS,
-    # which later blows up `str.format` in the route). Only accept real SVG markup
-    # and otherwise fall back to the bundled logo below.
-    if '<svg' not in fetched.lower():
-      raise ValueError('remote logo is not SVG')
-    LOGO_SVG = fetched
-    LOGO_SVG = re.sub(r'(id="bg".*fill=)"[^\"]+"', r'\1"{bg}"', LOGO_SVG)
-    LOGO_SVG = re.sub(r'(id="fg".*fill=)"[^\"]+"', r'\1"{fg}"', LOGO_SVG)
-  except Exception:
-    LOGO_SVG = _local_logo_svg()
+  LOGO_SVG = _local_logo_svg()
   return LOGO_SVG

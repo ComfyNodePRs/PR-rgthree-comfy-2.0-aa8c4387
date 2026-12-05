@@ -11,4 +11,6 @@ Repository = "https://github.com/uiiiaiii/rgthree-comfy-2.0"
 [tool.comfy]
 PublisherId = "rgthree"
 DisplayName = "rgthree-comfy"
-Icon = "https://comfy.rgthree.com/media/rgthree.svg"
+# Registry 列表页展示用，留空则使用 Registry 默认图标。
+# 插件运行时只读取本地 web/common/media/rgthree.svg，不会请求此地址。
+Icon = ""
