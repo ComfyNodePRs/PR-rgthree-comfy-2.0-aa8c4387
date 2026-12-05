@@ -1,0 +1,156 @@
+:not(#fakeid) .rgthree-button-reset {
+  position: relative;
+  appearance: none;
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  margin: 0;
+}
+
+$borderRadius:  0.33rem;
+
+:not(#fakeid) .rgthree-button {
+  --padding-top: 7px;
+  --padding-bottom: 9px;
+  --padding-x: 16px;
+  position: relative;
+  cursor: pointer;
+  /* 扁平化：移除拟物化的外阴影、双层内阴影、渐变叠加与 mix-blend-mode，
+   * 改为纯色底 + 1px 边框，与 ComfyUI 官方按钮观感一致。 */
+  border: 1px solid var(--border);
+  border-radius: $borderRadius;
+  background: var(--secondary);
+  color: var(--foreground);
+  font-family: inherit;
+  font-size: calc(16rem / 16);
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  margin: 0.25rem;
+  box-shadow: none;
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+  padding: var(--padding-top) var(--padding-x) var(--padding-bottom);
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+
+  /* 原拟物化的内阴影/渐变伪元素，扁平化后彻底停用 */
+  &::before,
+  &::after {
+    content: none;
+  }
+
+  &:hover {
+    background: var(--accent);
+    border-color: var(--muted-foreground);
+  }
+  &:active {
+    background: var(--muted);
+    box-shadow: none;
+  }
+
+  /* 按下时不再有位移效果（原拟物化特征） */
+  &:active::before,
+  &:active::after {
+    box-shadow: none;
+  }
+
+
+
+  &.-blue {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--color-white);
+  }
+  &.-blue:hover {
+    background: var(--color-azure-400);
+    border-color: var(--color-azure-400);
+    color: var(--color-white);
+  }
+  &.-blue:active {
+    background: var(--color-azure-600);
+    border-color: var(--color-azure-600);
+    color: var(--color-white);
+  }
+
+  /* 绿色变体同样去掉渐变叠加，改用语义色 */
+  &.-green {
+    background: var(--color-green-700);
+    border-color: var(--color-green-700);
+    color: var(--color-white);
+  }
+  &.-green:hover {
+    background: var(--color-green-600);
+    border-color: var(--color-green-600);
+    color: var(--color-white);
+  }
+  &.-green:active {
+    background: var(--color-green-900);
+    border-color: var(--color-green-900);
+    color: var(--color-white);
+  }
+
+  &[disabled] {
+    box-shadow: none;
+    background: #666 !important;
+    color: #aaa;
+    pointer-events: none;
+  }
+  &[disabled]::before,
+  &[disabled]::after {
+    display: none;
+  }
+}
+:not(#fakeid) .rgthree-comfybar-top-button-group {
+  /* 连体块容器：共享深色底 + 圆角，overflow 裁出整体圆角。 */
+  font-size: 0;
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  background: var(--secondary);
+  border: 0;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+/* 与 ComfyUI 官方 Button 的 muted-textonly 变体保持一致：
+ *   bg-transparent text-muted-foreground hover:bg-accent
+ * 即：无底色、无边框、图标用次要文字色，只有悬停时才浮现浅底。 */
+:not(#fakeid) .rgthree-comfybar-top-button-group .rgthree-comfybar-top-button {
+  margin: 0;
+  flex: 0 0 auto;
+  height: 32px;
+  min-width: 32px;
+  padding: 0 8px;
+  border: none;
+  /* 组内按钮：自身透明、无独立圆角，由容器统一裁切，视觉上连成一块。 */
+  border-radius: 0;
+  background: transparent;
+  color: var(--foreground);
+  box-shadow: none;
+  transition: background-color 0.12s ease, color 0.12s ease;
+
+  &.-primary {
+    background: transparent;
+    color: var(--foreground);
+  }
+
+  &:hover {
+    background: var(--accent);
+    color: var(--foreground);
+  }
+
+  &:active {
+    background: var(--muted);
+  }
+
+  svg {
+    fill: currentColor;
+    width: 20px;
+    height: 20px;
+  }
+}
