@@ -1,7 +1,7 @@
 [project]
-name = "rgthree-comfy"
-description = "Making ComfyUI more comfortable."
-version = "1.0.2610300006"
+name = "rgthree-comfy-2.0"
+description = "rgthree-comfy for ComfyUI Nodes 2.0."
+version = "2.0.0"
 license = { file = "LICENSE" }
 dependencies = []
 
@@ -9,8 +9,8 @@ dependencies = []
 Repository = "https://github.com/uiiiaiii/rgthree-comfy-2.0"
 
 [tool.comfy]
-PublisherId = "rgthree"
-DisplayName = "rgthree-comfy"
+PublisherId = "uiiiaiii"
+DisplayName = "rgthree-comfy-2.0"
 # Registry 列表页展示用，留空则使用 Registry 默认图标。
 # 插件运行时只读取本地 web/common/media/rgthree.svg，不会请求此地址。
 Icon = ""
