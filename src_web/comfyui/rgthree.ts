@@ -667,7 +667,7 @@ class Rgthree extends EventTarget {
         content: iconStarFilled + "Star on Github",
         className: "rgthree-contextmenu-item rgthree-contextmenu-github",
         callback: (...args: any[]) => {
-          window.open("https://github.com/rgthree/rgthree-comfy", "_blank");
+          window.open("https://github.com/uiiiaiii/rgthree-comfy-2.0", "_blank");
         },
       },
     ];
@@ -1033,7 +1033,7 @@ class Rgthree extends EventTarget {
       alert(
         `Problematic links just found in live data. Can you save your workflow and file a bug with ` +
           `the last few steps you took to trigger this at ` +
-          `https://github.com/rgthree/rgthree-comfy/issues. Thank you!`,
+          `https://github.com/uiiiaiii/rgthree-comfy-2.0/issues. Thank you!`,
       );
     } else if (!badLinksFound.hasBadLinks) {
       // Clear the alert once fixed so we can alert again.
@@ -1055,7 +1055,7 @@ app.registerExtension({
   aboutPageBadges: [
     {
       label: `rgthree-comfy v${rgthree.version}`,
-      url: "https://github.com/rgthree/rgthree-comfy",
+      url: "https://github.com/uiiiaiii/rgthree-comfy-2.0",
       icon: "rgthree-comfy-about-badge-logo",
     },
   ],

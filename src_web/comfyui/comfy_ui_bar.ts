@@ -52,7 +52,7 @@ function addRgthreeTopBarButtons() {
           $el("li", {
             child: $el("button.rgthree-button-reset", {
               html: iconStarFilled + "Star on Github",
-              onclick: () => window.open("https://github.com/rgthree/rgthree-comfy", "_blank"),
+              onclick: () => window.open("https://github.com/uiiiaiii/rgthree-comfy-2.0", "_blank"),
             }),
           }),
         ],

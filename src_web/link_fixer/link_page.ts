@@ -68,7 +68,7 @@ export class LinkPage {
 
     if (this.graphFinalResults.hasBadLinks) {
       this.updateUi(
-        "⛔ Hmm... Still detecting bad links. Can you file an issue at https://github.com/rgthree/rgthree-comfy/issues with your image/workflow.",
+        "⛔ Hmm... Still detecting bad links. Can you file an issue at https://github.com/uiiiaiii/rgthree-comfy-2.0/issues with your image/workflow.",
       );
     } else {
       this.updateUi(

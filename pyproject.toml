@@ -6,7 +6,7 @@ license = { file = "LICENSE" }
 dependencies = []
 
 [project.urls]
-Repository = "https://github.com/rgthree/rgthree-comfy"
+Repository = "https://github.com/uiiiaiii/rgthree-comfy-2.0"
 
 [tool.comfy]
 PublisherId = "rgthree"

@@ -41,7 +41,7 @@ export class LinkPage {
         }
         this.graphFinalResults = this.fixer.fix();
         if (this.graphFinalResults.hasBadLinks) {
-            this.updateUi("⛔ Hmm... Still detecting bad links. Can you file an issue at https://github.com/rgthree/rgthree-comfy/issues with your image/workflow.");
+            this.updateUi("⛔ Hmm... Still detecting bad links. Can you file an issue at https://github.com/uiiiaiii/rgthree-comfy-2.0/issues with your image/workflow.");
         }
         else {
             this.updateUi("✅ Workflow fixed.<br><br><small>Please load new saved workflow json and double check linking and execution.</small>");
