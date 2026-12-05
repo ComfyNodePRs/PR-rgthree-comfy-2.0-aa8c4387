@@ -1,4 +1,4 @@
-﻿import type {
+import type {
   LGraphCanvas as TLGraphCanvas,
   LGraphNode,
   IContextMenuValue,
@@ -280,7 +280,12 @@ class Rgthree extends EventTarget {
     // Register into ComfyUI's own settings panel instead of drawing our own dialog.
     registerRgthreeSettings();
 
-    this.rgthreeCssPromise = injectCss("extensions/rgthree-comfy/rgthree.css");
+    // Resolve the stylesheet relative to this module instead of hardcoding the
+    // folder name. ComfyUI serves the web directory under /extensions/<folder>/,
+    // so a hardcoded name breaks the CSS (404) whenever the folder is renamed.
+    // `.href` (not `.pathname`) keeps the exact value used by the dedupe check
+    // in injectCss, which matches on the resolved href attribute.
+    this.rgthreeCssPromise = injectCss(new URL("./rgthree.css", import.meta.url).href);
 
     this.initializeProgressBar();
 

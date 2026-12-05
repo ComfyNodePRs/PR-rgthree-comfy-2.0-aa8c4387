@@ -154,7 +154,7 @@ class Rgthree extends EventTarget {
         this.initializeComfyUIHooks();
         this.initializeContextMenu();
         registerRgthreeSettings();
-        this.rgthreeCssPromise = injectCss("extensions/rgthree-comfy/rgthree.css");
+        this.rgthreeCssPromise = injectCss(new URL("./rgthree.css", import.meta.url).href);
         this.initializeProgressBar();
         CONFIG_SERVICE.addEventListener("config-change", ((e) => {
             var _a, _b;
